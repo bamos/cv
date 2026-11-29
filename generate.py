@@ -190,7 +190,7 @@ def get_pub_md(context, config, awards=None):
         else:
             note_str = ''
 
-        tr_style = 'style="background-color: #ffffd0"' if highlight else ''
+        tr_class = 'class="publication-highlight"' if highlight else ''
         award_lines = ''
         for award in get_publication_awards(pub, awards):
             label = '<i class="fa fa-trophy" aria-hidden="true"></i> ' + escape(award['title'])
@@ -201,7 +201,7 @@ def get_pub_md(context, config, awards=None):
             )
         if include_image:
             return f'''
-<tr id="tr-{pub['ID']}" {tr_style}>
+<tr id="tr-{pub['ID']}" {tr_class}>
 <td align='right' style='padding-left:0;padding-right:0;'>
 {prefix}{gidx}.
 </td>
@@ -217,7 +217,7 @@ def get_pub_md(context, config, awards=None):
 '''
         else:
             return f'''
-<tr id="tr-{pub['ID']}" {tr_style}>
+<tr id="tr-{pub['ID']}" {tr_class}>
 <td align='right'>
 {prefix}{gidx}.
 </td>
