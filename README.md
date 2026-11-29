@@ -51,6 +51,10 @@ labels, and search-snippet exclusions are generated here. The website repository
 owns the layouts, styles, JavaScript, and photos; staging leaves those files intact.
 Edit the YAML, templates, or generator rather than the generated website files.
 
+The website's Presentations section uses the shared presentation list through
+its `presentations.html` include. The chronological talk and venue history in
+`cv.yaml` is still rendered in the PDF CV, using the LaTeX Talks template.
+
 Publication venues in BibTeX's `_venue` field should omit the publication year.
 The website and PDF append `year` automatically and fail generation if that year
 also appears in `_venue`. Leave `_venue` empty to display just the year.

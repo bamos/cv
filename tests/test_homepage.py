@@ -27,8 +27,8 @@ class HomepageGenerationTests(unittest.TestCase):
 
         html = BeautifulSoup(homepage, 'html.parser')
         self.assertEqual([section['id'] for section in html.select('.home-section')],
-                         ['publications', 'code', 'talks'])
-        for name in ['publications', 'code', 'talks']:
+                         ['publications', 'code', 'presentations'])
+        for name in ['publications', 'code', 'presentations']:
             self.assertEqual(html.select_one(f'#tab-{name}')['href'], f'#{name}')
             self.assertIsNotNone(html.select_one(f'#{name} > h2[id="-{name}"]'))
         self.assertIsNotNone(html.select_one('#about-intro'))
@@ -36,8 +36,10 @@ class HomepageGenerationTests(unittest.TestCase):
         self.assertIsNotNone(html.select_one('#last-updated'))
         self.assertIn('{% include_relative bio.md %}', homepage)
         self.assertEqual(bio.split('---', 2)[2].strip(), data['about_formal'].strip())
-        self.assertIn('[here](https://github.com/bamos/presentations)', homepage)
-        self.assertNotIn('padding-right:0', str(html.select_one('#talks tr td:nth-child(2)')))
+        self.assertIn('{% include presentations.html %}', homepage)
+        self.assertEqual(html.select_one('#tab-presentations').text, 'Presentations')
+        self.assertIsNone(html.select_one('#presentations table'))
+        self.assertNotIn('Penn ASSET Center Seminar', str(html.select_one('#presentations')))
         self.assertNotIn('<style>', homepage)
         self.assertNotIn('javascript:', homepage)
         self.assertTrue(html.select('.abstract-box'))

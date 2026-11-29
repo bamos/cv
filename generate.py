@@ -646,6 +646,8 @@ class RenderContext(object):
             print("Processing section: {}".format(section_tag))
 
             home_id = {'all_publications': 'publications', 'repos': 'code'}.get(section_tag, section_tag)
+            if section_tag == 'talks' and self._file_ending == '.md':
+                home_id, section_title = 'presentations', 'Presentations'
             section_data = {'name': section_title, 'section_id': section_tag, 'home_id': home_id}
             section_content = None if section_tag == "NEWPAGE" else yaml_data[section_tag]
 
