@@ -753,6 +753,11 @@ repos:
     desc: $\varheart$ Linux, xmonad, emacs, vim, zsh, tmux
 
 talks:
+  - title: "Post-training Beam"
+    location: MIT ScaleML Seminar
+    year: 2026
+    url: https://bamos.github.io/presentations/2026.beam.html
+    location_url: https://www.csail.mit.edu/event/scaleml-brandon-amos-reflection-post-training-beam
   - title: "Safety Alignment of LMs via Non-cooperative Games"
     location: Penn ASSET Center Seminar
     year: 2026
