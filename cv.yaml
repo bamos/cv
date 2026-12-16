@@ -606,6 +606,15 @@ all_publications:
     'Ariel D. Procaccia': 'https://procaccia.info/'
 
 repos:
+  - repo_url: https://github.com/facebookresearch/advgame
+    year: 2026
+    desc: LM safety alignment via non-cooperative games
+  - repo_url: https://github.com/GT-KOALA/FFOLayer
+    year: 2026
+    desc: Fully first-order differentiable optimization
+  - repo_url: https://github.com/facebookresearch/MRSQ
+    year: 2026
+    desc: Action selection with search in model-based RL
   - repo_url: https://github.com/oripress/AlgoTune
     year: 2025
   - repo_url: https://github.com/facebookresearch/adjoint_sampling

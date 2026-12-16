@@ -48,6 +48,24 @@ implementations for each setting, validated by property-based tests.
   }
 }
 
+@misc{amos2026full,
+  title={Full-vocab OPD for free!},
+  author={Brandon Amos},
+  year={2026},
+  month={dec},
+  _venue={Blog},
+  url={https://bamos.github.io/2026/12/16/full-vocab-opd/},
+  selected={true},
+  abstract={
+How can we compare a student's and teacher's predictions over the full vocabulary
+without sending billions of logits across the network or storing them all in GPU
+memory? In this post, I walk through how we did this for on-policy distillation
+(OPD) in Beam. We send the teacher's hidden states to the trainer and compute
+the reverse KL in blocks. I also explain why using the full vocabulary makes
+asynchronous OPD easier.
+  }
+}
+
 @inproceedings{zhang2026cultivating,
 title={Cultivating Pluralism In Algorithmic Monoculture: The Community Alignment Dataset},
 author={Lily H Zhang and Smitha Milli and Karen Long Jusko and Jonathan Smith and Brandon Amos and Wassim Bouaziz and Jack Kussman and Manon Revel and Lisa Titus and Bhaktipriya Radharapu and Jane Yu and Vidya Sarma and Kristopher Rose and Maximilian Nickel},
