@@ -62,9 +62,8 @@ its `presentations.html` include. The chronological talk and venue history in
 Publication venues in BibTeX's `_venue` field should omit the publication year.
 The website and PDF append `year` automatically and fail generation if that year
 also appears in `_venue`. Leave `_venue` empty to display just the year.
-Every publication must have a nonempty `abstract` field. Website and PDF
-generation reject missing, empty, or whitespace-only abstracts and identify the
-publication that needs fixing.
+The `abstract` field is optional. The homepage only shows an abstract button
+when the entry has a nonempty abstract.
 
 Publication resource links use `codeurl`, `dataurl`, `slidesurl`, and `talkurl`
 fields in BibTeX. Both the website and PDF render the corresponding code, data,

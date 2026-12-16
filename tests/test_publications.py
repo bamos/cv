@@ -76,12 +76,14 @@ class PublicationAbstractTests(unittest.TestCase):
                 'include_image': False,
             })
 
-    def test_both_renderers_reject_missing_or_blank_abstracts(self):
+    def test_both_renderers_allow_missing_or_blank_abstracts(self):
         for renderer, context in self.renderers:
             for abstract in [None, '', ' \n\t ']:
                 with self.subTest(renderer=renderer.__name__, abstract=abstract):
-                    with self.assertRaisesRegex(ValueError, 'example.*abstract'):
-                        self.render_publication(renderer, context, abstract)
+                    result = self.render_publication(renderer, context, abstract)
+                    self.assertIn('Publication abstract regression', result['details'])
+                    self.assertNotIn('aria-controls="abs_', result['details'])
+                    self.assertNotIn('class="abstract-box"', result['details'])
 
     def test_both_renderers_accept_nonempty_abstracts(self):
         for renderer, context in self.renderers:
