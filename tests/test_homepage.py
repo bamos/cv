@@ -1,5 +1,6 @@
 import contextlib
 import io
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -16,11 +17,15 @@ class HomepageGenerationTests(unittest.TestCase):
         data = yaml.safe_load(Path('cv.yaml').read_text())
         context = generate.MARKDOWN_CONTEXT
         with tempfile.TemporaryDirectory() as directory, \
+                patch.dict(os.environ, WEBSITE_DIR=directory), \
                 patch.object(context, 'BUILD_DIR', directory), \
                 patch.object(context, '_output_file', str(Path(directory) / 'cv.md')), \
                 patch.object(generate, 'add_repo_data', return_value='40k+'), \
                 patch.object(generate, 'get_scholar_stats', return_value={'citations': '15k+', 'h_index': 47}), \
                 contextlib.redirect_stdout(io.StringIO()):
+            images = Path(directory) / 'images' / 'publications'
+            images.mkdir(parents=True)
+            (images / 'reflection2026beam.png').touch()
             generate.process_resume(context, data, preview=False)
             homepage = (Path(directory) / 'cv.md').read_text()
             bio = (Path(directory) / 'bio.md').read_text()
@@ -46,8 +51,9 @@ class HomepageGenerationTests(unittest.TestCase):
         for abstract in html.select('.abstract-box'):
             self.assertTrue(abstract.has_attr('data-nosnippet'))
             self.assertIsNotNone(html.select_one(f'button[aria-controls="{abstract["id"]}"][aria-expanded="false"]'))
-        for image in html.select('.publicationImg'):
-            self.assertTrue(image.get('alt'))
+        images = html.select('.publicationImg')
+        self.assertEqual([image['src'] for image in images], ['images/publications/reflection2026beam.png'])
+        self.assertTrue(images[0].get('alt'))
 
 
 if __name__ == '__main__':

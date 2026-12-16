@@ -75,6 +75,8 @@ def validate_publication_abstract(pub):
 # TODO: Could really be cleaned up
 def get_pub_md(context, config, awards=None):
     awards = awards or {}
+    website_dir = os.path.expanduser(os.environ.get('WEBSITE_DIR', '../website'))
+
     def _get_author_str(immut_author_list):
         authors = copy.copy(immut_author_list)
         if len(authors) > 1:
@@ -145,7 +147,7 @@ def get_pub_md(context, config, awards=None):
         highlight = 'selected' in pub and pub['selected'].lower() == 'true'
         
         # Check if image exists in the website repo
-        img_path = os.path.join('..', 'website', 'images', 'publications', f'{pub["ID"]}.png')
+        img_path = os.path.join(website_dir, 'images', 'publications', f'{pub["ID"]}.png')
         if os.path.exists(img_path):
             image_label = escape('Read ' + ' '.join(BeautifulSoup(title, 'html.parser').get_text().split()), quote=True)
             img_str = f'<img src="images/publications/{pub["ID"]}.png" alt="{image_label}" class="publicationImg" />'

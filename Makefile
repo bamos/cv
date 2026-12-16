@@ -3,7 +3,7 @@
 # Brandon Amos <http://bamos.github.io> and
 # Ellis Michael <http://ellismichael.com>
 
-WEBSITE_DIR=$(HOME)/repos/website
+export WEBSITE_DIR ?= $(HOME)/repos/website
 WEBSITE_PDF=$(WEBSITE_DIR)/cv.pdf
 WEBSITE_MD=$(WEBSITE_DIR)/index.md
 WEBSITE_BIO=$(WEBSITE_DIR)/bio.md
@@ -22,7 +22,7 @@ else
 	YAML_FILES = cv.yaml
 endif
 
-.PHONY: all public viewpdf stage jekyll check-pushed push clean
+.PHONY: all public viewpdf stage jekyll check-pushed push clean FORCE
 
 # Discard incomplete output if LaTeX stops on an error.
 .DELETE_ON_ERROR:
@@ -35,7 +35,11 @@ $(BUILD_DIR):
 public: $(BUILD_DIR) $(TEMPLATES) $(YAML_FILES) generate.py
 	./generate.py cv.yaml
 
-$(TEX) $(MD) $(BIO): $(TEMPLATES) $(YAML_FILES) generate.py publications/*.bib
+# Refresh publication thumbnails when switching website checkouts.
+$(BUILD_DIR)/.website-dir: FORCE | $(BUILD_DIR)
+	@echo "$(WEBSITE_DIR)" | cmp -s - $@ || echo "$(WEBSITE_DIR)" > $@
+
+$(TEX) $(MD) $(BIO): $(TEMPLATES) $(YAML_FILES) generate.py publications/*.bib $(BUILD_DIR)/.website-dir
 	./generate.py $(YAML_FILES)
 
 $(PDF): $(TEX)

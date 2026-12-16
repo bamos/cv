@@ -32,6 +32,10 @@ The Makefile can also:
   documents with `make jekyll`, and
 3. Push updated documents to my website with `make push`.
 
+Set `WEBSITE_DIR` to use a different checkout for both publication thumbnails
+and generated files. For example, run `make stage WEBSITE_DIR="$HOME/www"`
+and use the same option with `make push`. The default is `$HOME/repos/website`.
+
 Before `make push`, commit and push all changes in this CV repository.
 The command refuses to publish if there are uncommitted or untracked files,
 or if the current commit is not on the branch's remote upstream. It fetches
